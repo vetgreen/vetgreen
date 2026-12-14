@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>VetGreen file check</title>
+<style>body{font:16px system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#18271e}h1{font-size:22px}.r{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #e3e9df;word-break:break-all}.ok{color:#15803d}.bad{color:#dc2626;font-weight:700}p{color:#555}</style></head>
+<body><h1>VetGreen · file check</h1><p>Every line must be ✅. A ❌ means that file is missing in your GitHub repo (upload it with the same folder name and spelling).</p><div id="o">Checking…</div>
+<script>
+var base=location.pathname.replace(/[^\/]*$/,''),F=['index.html','bn/index.html','404.html','favicon.ico','site.webmanifest','assets/vetgreen-mark.png','hero.webp','about.webp','hero3.webp','assets/favicon-32.png','assets/favicon-64.png','assets/icon-192.png','assets/apple-touch-icon.png','assets/og-image.jpg','assets/code.txt'],o=document.getElementById('o');o.textContent='';
+F.forEach(function(f){var d=document.createElement('div');d.className='r';d.textContent='⏳ '+f;o.appendChild(d);
+fetch(base+f+'?t='+Date.now(),{cache:'no-store'}).then(function(r){d.className='r '+(r.ok?'ok':'bad');d.textContent=(r.ok?'✅ ':'❌ ')+f+(r.ok?'':' (HTTP '+r.status+')')}).catch(function(){d.className='r bad';d.textContent='❌ '+f})});
+</script></body></html>
